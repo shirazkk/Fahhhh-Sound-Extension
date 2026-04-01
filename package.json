@@ -1,0 +1,101 @@
+{
+  "name": "fahhh-error-sound",
+  "displayName": "Fahhh! Error Sound 🎺",
+  "description": "Plays the iconic 'fahhh' fail sound when your terminal hits an error or your app crashes. Never miss an error again.",
+  "version": "1.0.0",
+  "publisher": "Shiraz Ali",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "error",
+    "sound",
+    "terminal",
+    "notification",
+    "fun"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "icon": "images/icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fahhh.testSound",
+        "title": "Fahhh! Test Error Sound 🎺"
+      },
+      {
+        "command": "fahhh.toggle",
+        "title": "Fahhh! Toggle Error Sound On/Off"
+      }
+    ],
+    "configuration": {
+      "title": "Fahhh Error Sound",
+      "properties": {
+        "fahhh.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the error sound"
+        },
+        "fahhh.volume": {
+          "type": "number",
+          "default": 0.8,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Volume of the error sound (0.0 to 1.0)"
+        },
+        "fahhh.cooldownMs": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 500,
+          "maximum": 10000,
+          "description": "Minimum milliseconds between sounds (prevents spam on repeated errors)"
+        },
+        "fahhh.watchTerminalExit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when a terminal command exits with a non-zero code"
+        },
+        "fahhh.watchDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when new errors appear in the Problems panel (e.g. Next.js compile errors)"
+        },
+        "fahhh.errorPatterns": {
+          "type": "array",
+          "default": [
+            "error",
+            "Error",
+            "ERROR",
+            "failed",
+            "Failed",
+            "FAILED",
+            "Exception",
+            "EXCEPTION",
+            "fatal",
+            "Fatal",
+            "✗",
+            "✘",
+            "× "
+          ],
+          "description": "Terminal output patterns that trigger the sound"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.9.3"
+  }
+}
