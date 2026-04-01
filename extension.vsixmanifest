@@ -1,7 +1,7 @@
 <?xml version="1.0.1" encoding="utf-8"?>
 	<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
 		<Metadata>
-			<Identity Language="en-US" Id="fahhh-error-sound" Version="1.0.0" Publisher="Shiraz Ali" />
+			<Identity Language="en-US" Id="fahhh-error-sound" Version="1.0.0" Publisher="CodePulseInnovations" />
 			<DisplayName>Fahhh! Error Sound 🎺</DisplayName>
 			<Description xml:space="preserve">Plays the iconic &apos;fahhh&apos; fail sound when your terminal hits an error or your app crashes. Never miss an error again.</Description>
 			<Tags>error,sound,terminal,notification,fun</Tags>

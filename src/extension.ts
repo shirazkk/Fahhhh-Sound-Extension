@@ -24,48 +24,16 @@ function playSoundFile(filePath: string, volume: number): void {
 
   try {
     if (platform === 'win32') {
-      // Write a temp .ps1 script file — avoids ALL escaping/quoting issues
-      const tmpScript = path.join(os.tmpdir(), 'fahhh_play.ps1');
-      const scriptContent = [
-        `Add-Type -AssemblyName System.Windows.Forms`,
-        `$player = New-Object System.Media.SoundPlayer`,
-        `$player.SoundLocation = "${filePath}"`,
-        `$player.Load()`,
-        `$player.PlaySync()`
-      ].join('\r\n');
+      const cmd = `powershell -NoProfile -NonInteractive -WindowStyle Hidden -Command `
+        + `"Add-Type -AssemblyName System.Windows.Forms; `
+        + `$p = New-Object System.Media.SoundPlayer '${filePath}'; `
+        + `$p.Load(); $p.PlaySync()"`;
 
-      fs.writeFileSync(tmpScript, scriptContent, 'utf8');
-      outputChannel.appendLine(`[Fahhh] Wrote temp script: ${tmpScript}`);
-      outputChannel.appendLine(`[Fahhh] Script contents:\n${scriptContent}`);
-
-      const proc = cp.spawn('powershell.exe', [
-        '-NoProfile',
-        '-NonInteractive', 
-        '-WindowStyle', 'Hidden',
-        '-ExecutionPolicy', 'Bypass',
-        '-File', tmpScript
-      ], {
-        detached: false,
-        stdio: 'pipe'
-      });
-
-      proc.stdout?.on('data', (data: Buffer) => {
-        outputChannel.appendLine(`[Fahhh] PowerShell stdout: ${data.toString().trim()}`);
-      });
-
-      proc.stderr?.on('data', (data: Buffer) => {
-        outputChannel.appendLine(`[Fahhh] PowerShell stderr: ${data.toString().trim()}`);
-      });
-
-      proc.on('error', (err) => {
-        outputChannel.appendLine(`[Fahhh] PowerShell spawn error: ${err.message}`);
-      });
-
-      proc.on('exit', (code) => {
-        outputChannel.appendLine(`[Fahhh] PowerShell exited with code: ${code}`);
-      });
-
-    } else if (platform === 'darwin') {
+      const proc = cp.exec(cmd);
+      proc.stderr?.on('data', (d) => outputChannel.appendLine(`[Fahhh] ${d}`));
+      proc.on('exit', (code) => outputChannel.appendLine(`[Fahhh] Exit: ${code}`));
+    }
+    else if (platform === 'darwin') {
       cp.spawn('afplay', [filePath], { detached: true, stdio: 'ignore' }).unref();
 
     } else {
